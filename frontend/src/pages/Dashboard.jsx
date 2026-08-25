@@ -5,29 +5,29 @@ import {
 } from 'recharts';
 import { Database, AlertTriangle, CheckCircle, Edit3, XCircle, TrendingUp, Layers } from 'lucide-react';
 
-const COLORS = ['#3b82f6','#06b6d4','#10b981','#f59e0b','#ef4444','#8b5cf6','#f97316','#ec4899'];
+const COLORS = ['#23CED9','#FCA47C','#A1CCA6','#F9D779','#097C87','#7bc4cc','#f0a060','#b5d9b8'];
 
 const SEVERITY_COLORS = {
-  Critical: '#ef4444',
-  High: '#f97316',
-  Medium: '#f59e0b',
-  Low: '#10b981'
+  Critical: '#e05050',
+  High:     '#FCA47C',
+  Medium:   '#F9D779',
+  Low:      '#A1CCA6'
 };
 
 const LAYER_COLORS = {
-  'Layer 2': '#06b6d4',
-  'Layer 3': '#3b82f6',
-  'Layer 7': '#8b5cf6',
-  'Layer 1': '#94a3b8'
+  'Layer 2': '#23CED9',
+  'Layer 3': '#097C87',
+  'Layer 7': '#FCA47C',
+  'Layer 1': '#A1CCA6'
 };
 
-function StatCard({ value, label, icon: Icon, color, gradient }) {
+function StatCard({ value, label, icon: Icon, gradient, iconColor }) {
   return (
-    <div className="stat-card" style={{ '--accent-gradient': gradient || color }}>
-      <div style={{ color }} className="stat-icon">
+    <div className="stat-card" style={{ '--accent-gradient': gradient }}>
+      <div style={{ color: iconColor || '#097C87' }} className="stat-icon">
         <Icon size={28} />
       </div>
-      <div className="stat-value" style={{ color }}>{value}</div>
+      <div className="stat-value" style={{ background: gradient, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{value}</div>
       <div className="stat-label">{label}</div>
     </div>
   );
@@ -36,10 +36,10 @@ function StatCard({ value, label, icon: Icon, color, gradient }) {
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload?.length) {
     return (
-      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '8px', padding: '10px 14px' }}>
-        <div style={{ fontWeight: 600, marginBottom: '4px', color: 'var(--text-primary)' }}>{label}</div>
+      <div style={{ background: 'rgba(255,255,255,0.97)', border: '1.5px solid rgba(35,206,217,0.25)', borderRadius: '10px', padding: '10px 14px', boxShadow: '0 4px 16px rgba(9,124,135,0.15)' }}>
+        <div style={{ fontWeight: 700, marginBottom: '4px', color: '#065f68' }}>{label}</div>
         {payload.map((p, i) => (
-          <div key={i} style={{ color: p.color || 'var(--text-secondary)', fontSize: '12px' }}>
+          <div key={i} style={{ color: p.color || '#097C87', fontSize: '12px' }}>
             {p.name}: <strong>{p.value}</strong>
           </div>
         ))}
@@ -83,9 +83,9 @@ export default function Dashboard() {
   const severityData = Object.entries(stats.cases_by_severity || {}).map(([name, value]) => ({ name, value }));
   const osiData = Object.entries(stats.cases_by_osi_layer || {}).map(([name, value]) => ({ name, value }));
   const reviewData = [
-    { name: 'Accepted', value: stats.accepted_count, color: '#10b981' },
-    { name: 'Edited', value: stats.edited_count, color: '#f59e0b' },
-    { name: 'Rejected', value: stats.rejected_count, color: '#ef4444' },
+    { name: 'Accepted', value: stats.accepted_count, color: '#A1CCA6' },
+    { name: 'Edited',   value: stats.edited_count,   color: '#F9D779' },
+    { name: 'Rejected', value: stats.rejected_count, color: '#FCA47C' },
   ].filter(d => d.value > 0);
 
   return (
@@ -98,17 +98,17 @@ export default function Dashboard() {
       {/* Stat Cards */}
       <div className="stat-grid">
         <StatCard value={stats.total_cases} label="Total Cases" icon={Database}
-          color="var(--accent-blue)" gradient="linear-gradient(90deg,#3b82f6,#06b6d4)" />
+          gradient="linear-gradient(135deg,#23CED9,#097C87)" iconColor="#097C87" />
         <StatCard value={stats.high_critical_cases} label="High/Critical" icon={AlertTriangle}
-          color="var(--accent-red)" gradient="linear-gradient(90deg,#ef4444,#f97316)" />
+          gradient="linear-gradient(135deg,#e05050,#FCA47C)" iconColor="#e05050" />
         <StatCard value={stats.accepted_count} label="AI Accepted" icon={CheckCircle}
-          color="var(--accent-green)" gradient="linear-gradient(90deg,#10b981,#06b6d4)" />
+          gradient="linear-gradient(135deg,#A1CCA6,#097C87)" iconColor="#6aaa72" />
         <StatCard value={stats.edited_count} label="AI Edited" icon={Edit3}
-          color="var(--accent-yellow)" gradient="linear-gradient(90deg,#f59e0b,#f97316)" />
+          gradient="linear-gradient(135deg,#F9D779,#FCA47C)" iconColor="#d4ad3a" />
         <StatCard value={stats.rejected_count} label="AI Rejected" icon={XCircle}
-          color="var(--accent-red)" gradient="linear-gradient(90deg,#ef4444,#8b5cf6)" />
+          gradient="linear-gradient(135deg,#FCA47C,#e05050)" iconColor="#c05a20" />
         <StatCard value={`${stats.agreement_rate}%`} label="AI Agreement Rate" icon={TrendingUp}
-          color="var(--accent-cyan)" gradient="linear-gradient(90deg,#06b6d4,#3b82f6)" />
+          gradient="linear-gradient(135deg,#23CED9,#A1CCA6)" iconColor="#23CED9" />
       </div>
 
       {/* Charts */}
@@ -118,10 +118,10 @@ export default function Dashboard() {
           <div className="chart-title">📁 Cases by Issue Type</div>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={categoryData} margin={{ left: -10 }}>
-              <XAxis dataKey="name" tick={{ fill: 'var(--text-muted)', fontSize: 11 }} tickLine={false} axisLine={false} />
-              <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 11 }} tickLine={false} axisLine={false} />
+              <XAxis dataKey="name" tick={{ fill: '#7dbfc8', fontSize: 11 }} tickLine={false} axisLine={false} />
+              <YAxis tick={{ fill: '#7dbfc8', fontSize: 11 }} tickLine={false} axisLine={false} />
               <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="value" name="Cases" radius={[4,4,0,0]}>
+              <Bar dataKey="value" name="Cases" radius={[6,6,0,0]}>
                 {categoryData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
               </Bar>
             </BarChart>
