@@ -1,0 +1,46 @@
+# ── Python ─────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+env/
+.env
+!backend/.env.example
+
+# ── Pytest / Testing ────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# ── SQLite Database ─────────────────────────────
+*.db
+*.sqlite3
+
+# ── Node / Frontend ─────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# ── OS ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Misc ────────────────────────────────────────
+*.bak
+*.tmp
