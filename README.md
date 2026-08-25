@@ -284,7 +284,6 @@ Tests cover:
 - Retrieval-Augmented Generation (RAG) with Cisco documentation
 - EIGRP, BGP, and IPv6 case categories
 - Automated verification using expected output templates
-- Export reports as PDF for project submission
 
 ---
 
